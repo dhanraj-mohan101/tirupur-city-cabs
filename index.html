@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Tirupur City Cabs | Premium Taxi Booking</title>
+
+    <meta name="description"
+        content="Book reliable and comfortable taxis with Tirupur City Cabs. 24/7 taxi service for local and outstation travel.">
+
+    <meta name="theme-color" content="#101010">
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- LEAFLET MAP CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <!-- FLATPICKR CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="container navbar">
+
+            <a href="#home" class="logo">
+                <img src="assets/logo/tirupur-city-cabs-logo.png" alt="Tirupur City Cabs - 24/7 Taxi Service">
+            </a>
+
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#booking">Booking</a>
+                <a href="#services">Services</a>
+                <a href="#fleet">Our Cars</a>
+                <!-- <a href="#fares">Fares</a> -->
+                <a href="#about">About Us</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <a href="tel:+919003872272" class="nav-call">
+                Call Now
+            </a>
+
+            <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false">
+                <p>Menu</p>
+                ☰
+            </button>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+
+            <div class="container hero-container">
+
+                <div class="hero-content">
+
+                    <div class="service-badge">
+                        <span class="live-dot"></span>
+                        24/7 CAB SERVICE AVAILABLE
+                    </div>
+
+                    <p class="hero-small">
+                        WELCOME TO TIRUPUR CITY CABS
+                    </p>
+
+                    <h1>
+                        Your Journey,
+                        <span>Our Responsibility.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Experience safe, comfortable and reliable
+                        taxi services for your everyday journeys
+                        and long-distance travels.
+                    </p>
+
+                    <div class="hero-buttons">
+
+                        <a href="#booking" class="btn-primary">
+                            Book Your Ride →
+                        </a>
+
+                        <a href="tel:+919003872272" class="btn-secondary">
+                            ☎ Call Us
+                        </a>
+
+                    </div>
+
+                    <div class="hero-trust">
+
+                        <div>
+                            <strong>24/7</strong>
+                            <span>Available</span>
+                        </div>
+
+                        <div>
+                            <strong>Safe</strong>
+                            <span>Journeys</span>
+                        </div>
+
+                        <div>
+                            <strong>Reliable</strong>
+                            <span>Service</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="hero-visual">
+                    <div class="hero-image">
+
+                        <div class="hero-image-frame">
+                            <img src="assets/images/hero-car.png.png" alt="Tirupur City Cabs premium taxi">
+                        </div>
+
+                        <div class="image-badge">
+                            <span>✦✦</span>
+                            <button> Premium Travel Experience</button>
+                            <span>✦✦</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- BOOKING SECTION -->
+        <section class="booking-section" id="booking">
+
+            <div class="booking-quick-nav">
+
+                <a href="#tourist-spots" class="quick-nav-btn">
+                    <i class="fas fa-map-marked-alt"></i> Local Tourist Spots..
+                </a>
+
+                <a href="#tour-packages" class="quick-nav-btn">
+                    <i class="fas fa-map-marked-alt"></i> Outer Tourist Package..
+                </a>
+
+                <a href="#tour-sabarimali" class="quick-nav-btn">
+                    <i class="fas fa-map-marked-alt"></i> Sabarimalai Package..
+                </a>
+
+                <a href="#fares" class="quick-nav-btn">
+                    <i class="fas fa-tags"></i> Fares..
+                </a>
+
+            </div>
+
+            <div class="container">
+
+                <div class="booking-heading">
+                    <p>START YOUR JOURNEY</p>
+                    <h2>Book Your <span>Taxi</span></h2>
+                    <p>Simple booking. Comfortable journey.</p>
+                </div>
+
+                <form class="booking-form" id="bookingForm">
+
+                    <!-- PICKUP LOCATION -->
+                    <div class="form-group location-group">
+
+                        <label for="pickup">Pickup Location</label>
+
+                        <div class="location-input-wrap">
+
+                            <input type="text" id="pickup" placeholder="Enter pickup location" autocomplete="off"
+                                required>
+
+                            <span class="location-search-icon">⌕</span>
+
+                        </div>
+
+                        <button type="button" id="selectPickupFromMap" class="select-map-btn">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Select from Map
+                        </button>
+
+                        <div id="pickupSuggestions" class="location-suggestions"></div>
+
+                    </div>
+
+                    <!-- DROP LOCATION -->
+                    <div class="form-group location-group">
+
+                        <label for="drop">Drop Location</label>
+
+                        <div class="location-input-wrap">
+
+                            <input type="text" id="drop" placeholder="Enter destination" autocomplete="off" required>
+
+                            <span class="location-search-icon">⌕</span>
+
+                        </div>
+
+                        <button type="button" id="selectDropFromMap" class="select-map-btn">
+                            <i class="fas fa-map-marker-alt"></i>
+                            Select from Map
+                        </button>
+
+                        <div id="dropSuggestions" class="location-suggestions"></div>
+
+                    </div>
+
+                    <!-- TRIP TYPE -->
+                    <div class="form-group">
+
+                        <label for="tripType">Trip Type</label>
+
+                        <select id="tripType" required>
+                            <option value="Local Trip">Local Trip</option>
+                            <option value="Outstation Trip">Outstation Trip</option>
+                            <option value="Rental Package">Rental Package</option>
+                            <option value="Tour Package">Tour Package</option>
+                        </select>
+
+                    </div>
+
+                    <div class="form-group" id="rentalPackageGroup" style="display: none;">
+
+                        <label for="rentalPackage">Select Rental Package</label>
+
+                        <select id="rentalPackage">
+                            <option value="">Choose Your Package</option>
+                            <option value="1 Hour">1 Hour – 10 KM – ₹300</option>
+                            <option value="10 Hours">10 Hours – 100 KM – ₹2,500</option>
+                            <option value="24 Hours">24 Hours – 150 KM – ₹3,350</option>
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="carCategory">Select Your Car</label>
+
+                        <select id="carCategory" required>
+                            <option value="">Choose Your Car</option>
+                            <option value="4 Seater">4 Seater (1–4 Members)</option>
+                            <option value="6 Seater">6 Seater (1–6 Members)</option>
+                            <option value="22 seater">Traveller coach van (22 Seater)</option>
+                        </select>
+
+                    </div>
+
+                    <!-- ESTIMATED FARE -->
+                    <div class="fare-preview" id="farePreview">
+
+                        <span>Estimated Trip Fare</span>
+
+                        <h3 id="estimatedFare">₹0</h3>
+
+                        <small>
+                            Final fare will be confirmed by our team.
+                        </small>
+
+                    </div>
+
+                    <!-- TRAVEL DATE -->
+                    <div class="form-group">
+
+                        <label for="travelDate">Travel Date</label>
+
+                        <input type="date" id="travelDate" required>
+
+                    </div>
+
+                    <!-- TRAVEL TIME -->
+                    <div class="form-group">
+
+                        <label for="travelTime">Pickup Time</label>
+
+                        <input type="time" id="travelTime" required>
+
+                    </div>
+
+                    <!-- CUSTOMER NAME -->
+                    <div class="form-group">
+
+                        <label for="customerName">
+                            Customer Name / வாடிக்கையாளர் பெயர்
+                        </label>
+
+                        <input type="text" id="customerName" placeholder="Enter your name" autocomplete="name" required>
+
+                    </div>
+
+                    <!-- CUSTOMER PHONE -->
+                    <div class="form-group">
+
+                        <label for="customerPhone">
+                            Mobile Number / மொபைல் எண்
+                        </label>
+
+                        <input type="tel" id="customerPhone" placeholder="Enter 10 digit mobile number"
+                            inputmode="numeric" autocomplete="tel" pattern="[6-9][0-9]{9}" maxlength="10" required>
+
+                    </div>
+
+                    <button type="submit" class="booking-btn">
+                        Continue Booking →
+                    </button>
+
+                </form>
+
+                <!-- ROUTE MAP PREVIEW -->
+                <div class="route-preview" id="routePreview">
+
+                    <h3>🗺️ Your Travel Route</h3>
+
+                    <div id="routeMap"></div>
+
+                    <div class="route-distance">
+
+                        <span>Estimated Distance</span>
+
+                        <strong id="routeDistance">
+                            Select Pickup & Drop
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SERVICES SECTION -->
+        <section class="services-section" id="services">
+
+            <div class="container">
+
+                <div class="booking-heading">
+                    <p>WHAT WE OFFER</p>
+                    <h2>Our <span>Services</span></h2>
+                    <p>Comfortable rides for every journey.</p>
+                </div>
+
+                <div class="services-grid">
+
+                    <div class="service-card">
+                        <h3>🚕 Local Taxi</h3>
+                        <p>
+                            Comfortable taxi services for your local travel.
+                        </p>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>🛣️ Outstation Trips</h3>
+                        <p>
+                            Safe and reliable travel to destinations
+                            across Tamil Nadu.
+                        </p>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>✈️ Airport Transfers</h3>
+                        <p>
+                            Convenient pickup and drop services
+                            for airport journeys.
+                        </p>
+                    </div>
+
+                    <div class="service-card">
+                        <h3>🕒 24/7 Taxi Service</h3>
+                        <p>
+                            Book your ride anytime, whenever you need us.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- OUR CARS SECTION -->
+        <section class="fleet-section" id="fleet">
+
+            <div class="container">
+
+                <div class="booking-heading">
+                    <p>TRAVEL IN COMFORT</p>
+                    <h2>Our <span>Cars</span></h2>
+                    <p>Choose the perfect ride for your journey.</p>
+                </div>
+
+                <div class="fleet-grid">
+
+                    <!-- SEDAN -->
+                    <div class="fleet-card">
+
+                        <div class="fleet-image">
+                            <img src="assets/images/cars/swift-dzire.png.jpeg" alt="Sedan Taxi - Swift Dzire">
+                        </div>
+
+                        <div class="fleet-details">
+
+                            <span class="fleet-category">SEDAN</span>
+
+                            <h3>Sedan Car</h3>
+
+                            <p>
+                                Comfortable rides for city and
+                                outstation travel.
+                            </p>
+
+                            <div class="fleet-features">
+                                <span>❄️ AC</span>
+                                <span>💺 4 Seats</span>
+                                <span>🧳 Luggage</span>
+                            </div>
+
+                            <a href="#booking" class="fleet-btn">
+                                Book This Car →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SUV -->
+                    <div class="fleet-card">
+
+                        <div class="fleet-image">
+                            <img src="assets/images/cars/ertiga.png.jpeg" alt="SUV Taxi - Ertiga">
+                        </div>
+
+                        <div class="fleet-details">
+
+                            <span class="fleet-category">SUV</span>
+
+                            <h3>SUV Car</h3>
+
+                            <p>
+                                Spacious and comfortable for family trips.
+                            </p>
+
+                            <div class="fleet-features">
+                                <span>❄️ AC</span>
+                                <span>💺 6–7 Seats</span>
+                                <span>🧳 Luggage</span>
+                            </div>
+
+                            <a href="#booking" class="fleet-btn">
+                                Book This Car →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PREMIUM -->
+                    <div class="fleet-card">
+
+                        <div class="fleet-image">
+                            <img src="assets/images/cars/innova-crysta.png.png" alt="Premium Taxi - Innova Crysta">
+                        </div>
+
+                        <div class="fleet-details">
+
+                            <span class="fleet-category">PREMIUM</span>
+
+                            <h3>Premium Vehicle</h3>
+
+                            <p>
+                                Extra comfort for long-distance journeys.
+                            </p>
+
+                            <div class="fleet-features">
+                                <span>❄️ AC</span>
+                                <span>💺 Spacious</span>
+                                <span>✨ Comfort</span>
+                            </div>
+
+                            <a href="#booking" class="fleet-btn">
+                                Book This Car →
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TOURIST SPOTS SECTION -->
+        <section class="tourist-section" id="tourist-spots">
+
+            <div class="container">
+
+                <div class="booking-heading">
+                    <p>EXPLORE WITH US</p>
+                    <h2>Popular <span>Tourist Spots</span></h2>
+                    <p>Discover beautiful destinations around Tirupur.</p>
+                </div>
+
+                <div class="tourist-carousel">
+
+                    <button class="tourist-arrow tourist-prev" aria-label="Previous destinations">
+                        &#10094;
+                    </button>
+
+                    <div class="tourist-track" id="touristTrack">
+
+                        <!-- AVINASHI TEMPLE -->
+                        <div class="tourist-card">
+                            <div class="tourist-image">
+                                <img src="assets/images/tourist/avinashi-temple.jpg.JPG"
+                                    alt="Avinashi Lingeshwarar Temple" loading="lazy">
+                            </div>
+                            <div class="tourist-details">
+                                <span class="tourist-tag">HERITAGE</span>
+                                <h3>Avinashi Temple</h3>
+                                <p>Explore the historic Avinashi Lingeshwarar Temple, known for its heritage.</p>
+                                <button class="tourist-book-btn"
+                                    data-destination="Avinashi Lingeshwarar Temple, Avinashi, Tamil Nadu">
+                                    Book a Trip →
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- KAITHAMALAI -->
+                        <div class="tourist-card">
+                            <div class="tourist-image">
+                                <img src="assets/images/tourist/kaithamalai.jpg.jpeg" alt="Kaithamalai Murugan Temple"
+                                    loading="lazy">
+                            </div>
+                            <div class="tourist-details">
+                                <span class="tourist-tag">SPIRITUAL</span>
+                                <h3>Kaithamalai Temple</h3>
+                                <p>Visit the famous Vetri Velayudhaswamy Murugan Temple near Uthukuli.</p>
+                                <button class="tourist-book-btn"
+                                    data-destination="Kaithamalai Murugan Temple, Uthukuli, Tamil Nadu">
+                                    Book a Trip →
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- SIVANMALAI -->
+                        <div class="tourist-card">
+                            <div class="tourist-image">
+                                <img src="assets/images/tourist/sivanmalai.jpg.JPG" alt="Sivanmalai Murugan Temple"
+                                    loading="lazy">
+                            </div>
+                            <div class="tourist-details">
+                                <span class="tourist-tag">SPIRITUAL</span>
+                                <h3>Sivanmalai</h3>
+                                <p>Visit the famous hill temple dedicated to Lord Murugan near Kangeyam.</p>
+                                <button class="tourist-book-btn" data-destination="Sivanmalai, Tiruppur, Tamil Nadu">
+                                    Book a Trip →
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- VATTAMALAI -->
+                        <div class="tourist-card">
+                            <div class="tourist-image">
+                                <img src="assets/images/tourist/vattamalai.jpg.jpeg" alt="Vattamalai Murugan Temple"
+                                    loading="lazy">
+                            </div>
+                            <div class="tourist-details">
+                                <span class="tourist-tag">SPIRITUAL</span>
+                                <h3>Vattamalai Murugan Temple</h3>
+                                <p>Experience the peaceful hilltop temple dedicated to Lord Murugan.</p>
+                                <button class="tourist-book-btn"
+                                    data-destination="Vattamalai Murugan Temple, Tiruppur, Tamil Nadu">
+                                    Book a Trip →
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- THIRUMOORTHY DAM -->
+                        <div class="tourist-card">
+                            <div class="tourist-image">
+                                <img src="assets/images/tourist/thirumoorthy-dam.jpg.jpg" alt="Thirumoorthy Dam"
+                                    loading="lazy">
+                            </div>
+                            <div class="tourist-details">
+                                <span class="tourist-tag">NATURE</span>
+                                <h3>Thirumoorthy Dam</h3>
+                                <p>Enjoy scenic surroundings, hills and nature near Thirumoorthy Hills.</p>
+                                <button class="tourist-book-btn"
+                                    data-destination="Thirumoorthy Dam, Udumalpet, Tamil Nadu">
+                                    Book a Trip →
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- PANCHALINGA FALLS -->
+                        <div class="tourist-card">
+                            <div class="tourist-image">
+                                <img src="assets/images/tourist/panchalinga-falls.jpg.jpeg" alt="Panchalinga Falls"
+                                    loading="lazy">
+                            </div>
+                            <div class="tourist-details">
+                                <span class="tourist-tag">WATERFALL</span>
+                                <h3>Panchalinga Falls</h3>
+                                <p>Discover a refreshing waterfall destination in the Thirumoorthy Hills area.</p>
+                                <button class="tourist-book-btn"
+                                    data-destination="Panchalinga Falls, Thirumoorthy Hills, Tamil Nadu">
+                                    Book a Trip →
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- AMARAVATHI DAM -->
+                        <div class="tourist-card">
+                            <div class="tourist-image">
+                                <img src="assets/images/tourist/amaravathi-dam.jpg.jpeg" alt="Amaravathi Dam"
+                                    loading="lazy">
+                            </div>
+                            <div class="tourist-details">
+                                <span class="tourist-tag">NATURE</span>
+                                <h3>Amaravathi Dam</h3>
+                                <p>Relax beside the beautiful reservoir surrounded by natural landscapes.</p>
+                                <button class="tourist-book-btn"
+                                    data-destination="Amaravathi Dam, Udumalpet, Tamil Nadu">
+                                    Book a Trip →
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <button class="tourist-arrow tourist-next" aria-label="Next destinations">
+                        &#10095;
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- END TOURIST SPOTS SECTION -->
+
+        <!--Tour packages-->
+        <section class="tour-packages-section" id="tour-packages">
+
+            <div class="container">
+
+                <!-- CENTER HEADING -->
+                <div class="section-heading">
+                    <span class="section-tag">EXPLORE WITH US</span>
+                    <h2>Our Tour Packages</h2>
+                    <p>Discover beautiful destinations with Tiruppur City Cabs.</p>
+                </div>
+
+                <!-- PACKAGE SLIDER -->
+                <div class="tour-slider">
+
+                    <button class="tour-arrow prev" aria-label="Previous package">
+                        &#10094;
+                    </button>
+
+                    <div class="tour-slider-window" id="tourSlider">
+
+                        <!-- OOTY PACKAGE -->
+                        <div class="tour-slide">
+
+                            <div class="tour-package-card">
+
+                                <div class="tour-package-image">
+                                    <img src="assets/images/packages/ooty-tour.jpg.png" alt="Ooty Tour Package">
+                                    <span class="tour-duration">24 Hours Fixed</span>
+                                </div>
+
+                                <div class="tour-package-content">
+
+                                    <div class="tour-package-title">
+                                        <div>
+                                            <h3>Ooty Tour Package</h3>
+                                            <p class="tour-description">
+                                                Explore the beautiful hills, gardens and waterfalls of Ooty.
+                                            </p>
+                                        </div>
+
+                                        <div class="tour-price">
+                                            <span>Total Package</span>
+                                            <h2>₹12,500</h2>
+                                            <small>From Pickup Point · 24 Hours</small>
+                                        </div>
+                                    </div>
+
+                                    <h4 class="tour-places-heading">Places to Visit</h4>
+
+                                    <ol class="tour-places-list">
+                                        <li>Kodanadu View Point</li>
+                                        <li>Tea Factory</li>
+                                        <li>Doddabetta</li>
+                                        <li>Botanical Garden</li>
+                                        <li>Karnataka Garden</li>
+                                        <li>Pykara Dam</li>
+                                        <li>Pykara Waterfalls</li>
+                                        <li>Pykara Boat House</li>
+                                        <li>Frog Hill View Point</li>
+                                        <li>Mudumalai</li>
+                                        <li>Masinagudi</li>
+                                    </ol>
+
+                                    <div class="tour-package-notes">
+                                        <h4>Important Information</h4>
+                                        <p>• Toll Plaza charges are separate.</p>
+                                        <p>• Car Parking charges are separate.</p>
+                                        <p>• Package duration is fixed for 24 hours.</p>
+                                        <p>• For any extension beyond 24 hours, the driver will discuss additional
+                                            charges directly with the customer.</p>
+                                    </div>
+
+                                    <a href="https://wa.me/919003872272?text=Hi%2C%20I%20am%20interested%20in%20the%20Ooty%20Tour%20Package%20for%2024%20hours."
+                                        target="_blank" rel="noopener" class="tour-booking-btn">
+                                        Book Ooty Tour
+                                    </a>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!--Valpari Package-->
+                        <div class="tour-slide">
+
+                            <div class="tour-package-card">
+
+                                <div class="tour-package-image">
+                                    <img src="assets/images/packages/valparai-tour.jpg.png "
+                                        alt="Valparai Tour Package">
+                                    <span class="tour-duration">24 Hours Fixed</span>
+                                </div>
+
+                                <div class="tour-package-content">
+
+                                    <div class="tour-package-title">
+                                        <div>
+                                            <h3>Valparai Tour Package</h3>
+                                            <p class="tour-description">
+                                                Explore the beautiful hills, mist, gardens, mountain view points
+                                                and dam view of Valpari Hills..
+                                            </p>
+                                        </div>
+
+                                        <div class="tour-price">
+                                            <span>Total Package Price</span>
+                                            <h2>₹20,000</h2>
+                                            <small>From Pickup Point · 24 Hours</small>
+                                        </div>
+                                    </div>
+
+                                    <h4 class="tour-places-heading">Places to Visit</h4>
+
+                                    <ol class="tour-places-list">
+                                        <li>Athuparai Falla</li>
+                                        <li>Aliyar Dam</li>
+                                        <li>Monkey Falls</li>
+                                        <li>Coverkal View Point</li>
+                                        <li>Balaji Tempel</li>
+                                        <li>Koozhangal River</li>
+                                        <li>Valpari City</li>
+                                        <li>Cholayaar Dam</li>
+                                        <li>Chaalakudu Forest</li>
+                                        <li>Athirappilly Falls</li>
+                                    </ol>
+
+                                    <div class="tour-package-notes">
+                                        <h4>Important Information</h4>
+                                        <p>• Toll Plaza charges are separate.</p>
+                                        <p>• Car Parking charges are separate.</p>
+                                        <p>• Package duration is fixed for 24 hours.</p>
+                                        <p>• For any extension beyond 24 hours, the driver will discuss additional
+                                            charges directly with the customer.</p>
+                                    </div>
+
+                                    <a href="https://wa.me/919003872272?text=Hi%2C%20I%20am%20interested%20in%20the%20Kodaikanal%20Tour%20Package%20for%2024%20hours."
+                                        target="_blank" rel="noopener" class="tour-booking-btn">
+                                        Book Valparai Tour
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- MUNNAR TOUR PACKAGE -->
+
+                        <div class="tour-slide">
+
+                            <div class="tour-package-card">
+
+                                <div class="tour-package-image">
+                                    <img src="assets/images/packages/munnar-tour.jpg.png" alt="Munnar Tour Package">
+                                    <span class="tour-duration">24 Hours Fixed</span>
+                                </div>
+
+                                <div class="tour-package-content">
+
+                                    <div class="tour-package-title">
+                                        <div>
+                                            <h3>Munnar Tour Package</h3>
+                                            <p class="tour-description">
+                                                Explore the beautiful hills, tea gardens,
+                                                dams, waterfalls and scenic destinations of Munnar.
+                                            </p>
+                                        </div>
+
+                                        <div class="tour-price">
+                                            <span>Total Package Price</span>
+                                            <h2>₹18,000</h2>
+                                            <small>From Pickup Point · 24 Hours</small>
+                                        </div>
+                                    </div>
+
+                                    <h4 class="tour-places-heading">Places to Visit</h4>
+
+                                    <ol class="tour-places-list">
+                                        <li>Amaravathi Dam</li>
+                                        <li>Kattalai Mariamman Kovil</li>
+                                        <li>Marayoor</li>
+                                        <li>Kanthaloor</li>
+                                        <li>Munnar City View</li>
+                                        <li>Glass Bridge</li>
+                                        <li>Mattupatty Dam</li>
+                                        <li>Lakkam Water Falls</li>
+                                        <li>Anakulam</li>
+                                    </ol>
+
+                                    <div class="tour-package-notes">
+                                        <h4>Important Information</h4>
+                                        <p>• Toll Plaza charges are separate.</p>
+                                        <p>• Car Parking charges are separate.</p>
+                                        <p>• Package duration is fixed for 24 hours.</p>
+                                        <p>• For any extension beyond 24 hours, the driver will discuss additional
+                                            charges directly with the customer.</p>
+                                    </div>
+
+                                    <a href="https://wa.me/919003872272?text=Hi%2C%20I%20am%20interested%20in%20the%20Munnar%20Tour%20Package%20for%2024%20hours."
+                                        target="_blank" rel="noopener" class="tour-booking-btn">
+                                        Book Munnar Tour
+                                    </a>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- KODAIKANAL PACKAGE -->
+                        <div class="tour-slide">
+
+                            <div class="tour-package-card">
+
+                                <div class="tour-package-image">
+                                    <img src="assets/images/packages/kodaikanal-tour.jpg.png"
+                                        alt="Kodaikanal Tour Package">
+                                    <span class="tour-duration">24 Hours Fixed</span>
+                                </div>
+
+                                <div class="tour-package-content">
+
+                                    <div class="tour-package-title">
+                                        <div>
+                                            <h3>Kodaikanal Tour Package</h3>
+                                            <p class="tour-description">
+                                                Explore the beautiful hills, waterfalls, lakes and scenic destinations
+                                                of Kodaikanal.
+                                            </p>
+                                        </div>
+
+                                        <div class="tour-price">
+                                            <span>Total Package Price</span>
+                                            <h2>₹12,500</h2>
+                                            <small>From Pickup Point · 24 Hours</small>
+                                        </div>
+                                    </div>
+
+                                    <h4 class="tour-places-heading">Places to Visit</h4>
+
+                                    <ol class="tour-places-list">
+                                        <li>Palani</li>
+                                        <li>Perumal Malai</li>
+                                        <li>Silver Falls</li>
+                                        <li>Boat House</li>
+                                        <li>Pillere Rock</li>
+                                        <li>Guna Cave</li>
+                                        <li>Koolal Lake</li>
+                                        <li>Kulandhai Murugan Temple</li>
+                                        <li>Poombarai Murugan Temple</li>
+                                    </ol>
+
+                                    <div class="tour-package-notes">
+                                        <h4>Important Information</h4>
+                                        <p>• Toll Plaza charges are separate.</p>
+                                        <p>• Car Parking charges are separate.</p>
+                                        <p>• Package duration is fixed for 24 hours.</p>
+                                        <p>• For any extension beyond 24 hours, the driver will discuss additional
+                                            charges directly with the customer.</p>
+                                    </div>
+
+                                    <a href="https://wa.me/919003872272?text=Hi%2C%20I%20am%20interested%20in%20the%20Kodaikanal%20Tour%20Package%20for%2024%20hours."
+                                        target="_blank" rel="noopener" class="tour-booking-btn">
+                                        Book Kodaikanal Tour
+                                    </a>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- RAMESHWARAM TOUR PACKAGE -->
+
+                        <div class="tour-slide">
+
+                            <div class="tour-package-card">
+
+                                <div class="tour-package-image">
+                                    <img src="assets/images/packages/rameshwaram-tour.jpg.png"
+                                        alt="Rameshwaram Tour Package">
+                                    <span class="tour-duration">24 Hours Fixed</span>
+                                </div>
+
+                                <div class="tour-package-content">
+
+                                    <div class="tour-package-title">
+                                        <div>
+                                            <h3>Rameshwaram Tour Package</h3>
+                                            <p class="tour-description">
+                                                Explore sacred temples, beautiful beaches,
+                                                holy places and the scenic coastline of Rameshwaram.
+                                            </p>
+                                        </div>
+
+                                        <div class="tour-price">
+                                            <span>Total Package Price</span>
+                                            <h2>₹19,000</h2>
+                                            <small>From Pickup Point · 24 Hours</small>
+                                        </div>
+                                    </div>
+
+                                    <h4 class="tour-places-heading">Places to Visit</h4>
+
+                                    <ol class="tour-places-list">
+                                        <li>Agni Theertham</li>
+                                        <li>Rameshwaram Temple</li>
+                                        <li>Gothanda Temple</li>
+                                        <li>Dhanushkodi Arichal Munai</li>
+                                        <li>Ariyaman Beach</li>
+                                        <li>Davi Pattinam</li>
+                                        <li>Uthirakosamangai Temple</li>
+                                        <li>Thirupalani</li>
+                                        <li>Meenakshi Temple (or) Thirupakundram</li>
+                                    </ol>
+
+                                    <div class="tour-package-notes">
+                                        <h4>Important Information</h4>
+                                        <p>• Toll Plaza charges are separate.</p>
+                                        <p>• Car Parking charges are separate.</p>
+                                        <p>• Package duration is fixed for 24 hours.</p>
+                                        <p>• For any extension beyond 24 hours, the driver will discuss additional
+                                            charges directly with the customer.</p>
+                                    </div>
+
+                                    <a href="https://wa.me/919003872272?text=Hi%2C%20I%20am%20interested%20in%20the%20Rameshwaram%20Tour%20Package%20for%2024%20hours."
+                                        target="_blank" rel="noopener" class="tour-booking-btn">
+                                        Book Rameshwaram Tour
+                                    </a>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <!-- GURUVAYUR TOUR PACKAGE -->
+
+                        <div class="tour-slide">
+
+                            <div class="tour-package-card">
+
+                                <div class="tour-package-image">
+                                    <img src="assets/images/packages/guruvayoor-tour.jpg.png"
+                                        alt="Guruvayur Tour Package">
+                                    <span class="tour-duration">24 Hours Fixed</span>
+                                </div>
+
+                                <div class="tour-package-content">
+
+                                    <div class="tour-package-title">
+                                        <div>
+                                            <h3>Guruvayur Tour Package</h3>
+                                            <p class="tour-description">
+                                                Explore famous temples, beautiful waterfalls,
+                                                scenic hill stations, historic palaces and beaches.
+                                            </p>
+                                        </div>
+
+                                        <div class="tour-price">
+                                            <span>Total Package Price</span>
+                                            <h2>₹18,000</h2>
+                                            <small>From Pickup Point · 24 Hours</small>
+                                        </div>
+                                    </div>
+
+                                    <h4 class="tour-places-heading">Places to Visit</h4>
+
+                                    <ol class="tour-places-list">
+                                        <li>Masani Amman Temple</li>
+                                        <li>Meenkulathi Bhagavathi Amman Temple</li>
+                                        <li>Kollengode Waterfalls</li>
+                                        <li>Nelliampathi</li>
+                                        <li>Nemmara Temple</li>
+                                        <li>Kollengode Palace</li>
+                                        <li>Mammiyoor Temple</li>
+                                        <li>Guruvayur Temple</li>
+                                        <li>Elephant Camp</li>
+                                        <li>Thrissur Zoo</li>
+                                        <li>Chavakkad Beach</li>
+                                    </ol>
+
+                                    <div class="tour-package-notes">
+                                        <h4>Important Information</h4>
+                                        <p>• Toll Plaza charges are separate.</p>
+                                        <p>• Car Parking charges are separate.</p>
+                                        <p>• Package duration is fixed for 24 hours.</p>
+                                        <p>• For any extension beyond 24 hours, the driver will discuss additional
+                                            charges directly with the customer.</p>
+                                    </div>
+
+                                    <a href="https://wa.me/919003872272?text=Hi%2C%20I%20am%20interested%20in%20the%20Guruvayur%20Tour%20Package%20for%2024%20hours."
+                                        target="_blank" rel="noopener" class="tour-booking-btn">
+                                        Book Guruvayur Tour
+                                    </a>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                    <button class="tour-arrow next" aria-label="Next package">
+                        &#10095;
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!--Tour packages-->
+        <section class="tour-packages-section" id="tour-sabarimali">
+
+            <div class="container">
+
+                <!-- CENTER HEADING -->
+                <div class="section-heading">
+                    <span class="section-tag">DIVINE JOURNEYS</span>
+                    <h2>Temple & Spiritual Tour Packages</h2>
+                    <p>Experience spiritual journeys to famous temples and sacred destinations with Tiruppur City Cabs.
+                    </p>
+                </div>
+
+                <!-- PACKAGE SLIDER -->
+                <div class="tour-slider">
+
+                    <button class="tour-arrow prev" aria-label="Previous package">
+                        &#10094;
+                    </button>
+
+                    <div class="tour-slider-window" id="tourSlider">
+
+                        <!-- SABARIMALA TOUR PACKAGE -->
+
+                        <div class="tour-slide">
+
+                            <div class="tour-package-card">
+
+                                <div class="tour-package-image">
+                                    <img src="assets/images/packages/sabarimala-tour.jpg.png"
+                                        alt="Sabarimala Tour Package">
+                                    <span class="tour-duration">24 Hours Fixed</span>
+                                </div>
+
+                                <div class="tour-package-content">
+
+                                    <div class="tour-package-title">
+                                        <div>
+                                            <h3>Sabarimala Tour Package</h3>
+                                            <p class="tour-description">
+                                                Experience a spiritual journey through sacred temples,
+                                                holy rivers and beautiful forest destinations.
+                                            </p>
+                                        </div>
+
+                                        <div class="tour-price">
+                                            <span>Total Package Price</span>
+                                            <h2>₹15,000</h2>
+                                            <small>From Pickup Point · 24 Hours</small>
+                                        </div>
+                                    </div>
+
+                                    <h4 class="tour-places-heading">Places to Visit</h4>
+
+                                    <ol class="tour-places-list">
+                                        <li>Suruli Thirtham</li>
+                                        <li>Virapandi Tempel</li>
+                                        <li>Gavi Forest</li>
+                                        <li>Thekadi Dam</li>
+                                        <li>Yerimeli</li>
+                                        <li>Pamba River</li>
+                                        <li>Nilakal</li>
+                                        <li>Adivaram Pamba</li>
+                                        <li>Palani Tempel</li>
+                                    </ol>
+
+                                    <div class="tour-package-notes">
+                                        <h4>Important Information</h4>
+                                        <p>• Toll Plaza charges are separate.</p>
+                                        <p>• Car Parking charges are separate.</p>
+                                        <p>• Package duration is fixed for 24 hours.</p>
+                                        <p>• For any extension beyond 24 hours, the driver will discuss additional
+                                            charges directly with the customer.</p>
+                                    </div>
+
+                                    <a href="https://wa.me/919003872272?text=Hi%2C%20I%20am%20interested%20in%20the%20Sabarimala%20Tour%20Package%20for%2024%20hours."
+                                        target="_blank" rel="noopener" class="tour-booking-btn">
+                                        Book Sabarimala Tour
+                                    </a>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- KUMBAKONAM TEMPLE TOUR PACKAGE -->
+
+                        <div class="tour-slide">
+
+                            <div class="tour-package-card">
+
+                                <div class="tour-package-image">
+                                    <img src="assets/images/packages/kumbakonam-tour.jpg.png"
+                                        alt="Kumbakonam Temple Tour Package">
+                                    <span class="tour-duration">24 Hours Fixed</span>
+                                </div>
+
+                                <div class="tour-package-content">
+
+                                    <div class="tour-package-title">
+                                        <div>
+                                            <h3>Kumbakonam Temple Tour Package</h3>
+                                            <p class="tour-description">
+                                                Explore famous temples, spiritual destinations,
+                                                historic landmarks and beautiful coastal locations.
+                                            </p>
+                                        </div>
+
+                                        <div class="tour-price">
+                                            <span>Total Package Price</span>
+                                            <h2>₹20,000</h2>
+                                            <small>From Pickup Point · 24 Hours</small>
+                                        </div>
+                                    </div>
+
+                                    <h4 class="tour-places-heading">Places to Visit</h4>
+
+                                    <ol class="tour-places-list">
+                                        <li>Samayapuram</li>
+                                        <li>SriRangam</li>
+                                        <li>Kallanai</li>
+                                        <li>Thirukarugavur</li>
+                                        <li>Thirukadayur</li>
+                                        <li>Chidambaram Vaitheeswaran Temple</li>
+                                        <li>Natrajar Temple</li>
+                                        <li>Poombukar Beach</li>
+                                        <li>Sri Markandeyar Temple</li>
+                                        <li>Varadharaja Perumal Temple</li>
+                                        <li>Arulmigu Muthumalai Murugan Temple</li>
+                                        <li>Salem 1008 Lingam Temple</li>
+                                    </ol>
+
+                                    <div class="tour-package-notes">
+                                        <h4>Important Information</h4>
+                                        <p>• Toll Plaza charges are separate.</p>
+                                        <p>• Car Parking charges are separate.</p>
+                                        <p>• Package duration is fixed for 24 hours.</p>
+                                        <p>• For any extension beyond 24 hours, the driver will discuss additional
+                                            charges directly with the customer.</p>
+                                    </div>
+
+                                    <a href="https://wa.me/919003872272?text=Hi%2C%20I%20am%20interested%20in%20the%20Kumbakonam%20Temple%20Tour%20Package%20for%2024%20hours."
+                                        target="_blank" rel="noopener" class="tour-booking-btn">
+                                        Book Kumbakonam Tour
+                                    </a>
+
+                                </div>
+                            </div>
+
+                        </div>
+
+
+                    </div>
+
+                    <button class="tour-arrow next" aria-label="Next package">
+                        &#10095;
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TAXI FARES & TOUR PACKAGES SECTION -->
+        <section class="fare-section" id="fares">
+
+            <div class="container">
+
+                <div class="fare-heading">
+                    <span>OUR TARIFF</span>
+                    <h2>Taxi Fares & <strong>Tour Packages</strong></h2>
+                    <p>Explore popular destinations from Tirupur at affordable fares.</p>
+                </div>
+
+                <div class="fare-list">
+
+                    <div class="fare-card">
+                        <div class="fare-info">
+                            <h3>Tirupur to Sivanmalai</h3>
+                            <div class="fare-meta">
+                                <span>📍 60 Kms</span>
+                                <span>🕒 3 Hrs</span>
+                            </div>
+                        </div>
+                        <div class="fare-price">
+                            <span>Mini / Sedan</span>
+                        </div>
+                    </div>
+
+                    <div class="fare-card">
+                        <div class="fare-info">
+                            <h3>Tirupur to Avinashi Lingeshwarar Temple</h3>
+                            <div class="fare-meta">
+                                <span>📍 30 Kms</span>
+                                <span>🕒 2 Hrs</span>
+                            </div>
+                        </div>
+                        <div class="fare-price">
+                            <span>Mini / Sedan</span>
+                        </div>
+                    </div>
+
+                    <div class="fare-card">
+                        <div class="fare-info">
+                            <h3>Tirupur to Uthukuli Lotus Temple</h3>
+                            <div class="fare-meta">
+                                <span>📍 30 Kms</span>
+                                <span>🕒 2 Hrs</span>
+                            </div>
+                        </div>
+                        <div class="fare-price">
+                            <span>Mini / Sedan</span>
+                        </div>
+                    </div>
+
+                    <div class="fare-card">
+                        <div class="fare-info">
+                            <h3>Tirupur to Thirumoorthy Dam</h3>
+                            <div class="fare-meta">
+                                <span>📍 170 Kms</span>
+                                <span>🕒 6 Hrs</span>
+                            </div>
+                        </div>
+                        <div class="fare-price">
+                            <span>Mini / Sedan</span>
+                        </div>
+                    </div>
+
+                    <div class="fare-card">
+                        <div class="fare-info">
+                            <h3>Tirupur to Amaravathi Dam</h3>
+                            <div class="fare-meta">
+                                <span>📍 190 Kms</span>
+                                <span>🕒 6 Hrs</span>
+                            </div>
+                        </div>
+                        <div class="fare-price">
+                            <span>Mini / Sedan</span>
+                        </div>
+                    </div>
+
+                    <div class="fare-card">
+                        <div class="fare-info">
+                            <h3>Tirupur to Vattamalai Murugan Temple</h3>
+                            <div class="fare-meta">
+                                <span>📍 80 Kms</span>
+                                <span>🕒 3 Hrs</span>
+                            </div>
+                        </div>
+                        <div class="fare-price">
+                            <span>Mini / Sedan</span>
+                        </div>
+                    </div>
+
+                    <div class="fare-card">
+                        <div class="fare-info">
+                            <h3>Tirupur Round Trip Package</h3>
+                            <p class="fare-destinations">
+                                Konganagiri Murugan Temple, Thirumoorthy Dam,
+                                Amaravathi Dam, Vattamalai Murugan Temple,
+                                Sivanmalai
+                            </p>
+                            <div class="fare-meta">
+                                <span>📍 250 Kms</span>
+                                <span>🕒 12 Hrs</span>
+                            </div>
+                        </div>
+                        <div class="fare-price">
+                            <span>Mini / Sedan</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <p class="fare-note">
+                    * Please contact us for booking and trip details.
+                </p>
+
+                <div class="fare-cta">
+                    <a href="#booking" class="fare-book-btn">Book Your Trip →</a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ABOUT US SECTION -->
+        <section class="about-section" id="about">
+
+            <div class="container about-container">
+
+                <div class="about-content">
+
+                    <p class="about-label">
+                        ABOUT TIRUPUR CITY CABS
+                    </p>
+
+                    <h2>
+                        Your Journey,<br>
+                        <span>Our Responsibility.</span>
+                    </h2>
+
+                    <p>
+                        Tirupur City Cabs is committed to providing safe,
+                        comfortable and reliable taxi services for every journey.
+                    </p>
+
+                    <p>
+                        Whether you need a local ride, an outstation trip
+                        or an airport transfer, we are here to make your
+                        travel simple and comfortable.
+                    </p>
+
+                    <div class="about-highlights">
+
+                        <div>
+                            <strong>24/7</strong>
+                            <span>Service Availability</span>
+                        </div>
+
+                        <div>
+                            <strong>Safe</strong>
+                            <span>Travel Experience</span>
+                        </div>
+
+                        <div>
+                            <strong>Reliable</strong>
+                            <span>Customer Support</span>
+                        </div>
+
+                    </div>
+
+                    <a href="#booking" class="about-btn">
+                        Book Your Ride →
+                    </a>
+
+                </div>
+
+                <div class="about-visual">
+
+                    <div class="about-visual-inner">
+
+                        <span>🚕</span>
+
+                        <h3>TIRUPUR CITY CABS</h3>
+
+                        <p>Your Trusted Travel Partner</p>
+
+                        <div class="about-24">24/7 SERVICE</div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section class="faq-section" id="faq">
+            <div class="container">
+
+                <div class="faq-heading">
+                    <span>GOT QUESTIONS?</span>
+                    <h2>Frequently Asked <strong>Questions</strong></h2>
+                    <p>Everything you need to know about our taxi services.</p>
+                </div>
+
+                <div class="faq-list">
+
+                    <details class="faq-item">
+                        <summary>How can I book a taxi?</summary>
+                        <p>You can book a taxi through our website booking form or contact us directly by phone or
+                            WhatsApp.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Do you provide 24/7 taxi services?</summary>
+                        <p>Contact us to check taxi availability for your preferred pickup time.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>What types of cars can I book?</summary>
+                        <p>We offer different car categories. Please contact us to confirm the available vehicle for
+                            your trip.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Do you provide outstation taxi services?</summary>
+                        <p>Yes, you can contact us to enquire about outstation trips and travel packages.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Can I book a one-way trip?</summary>
+                        <p>Contact us with your pickup and drop locations to check one-way trip availability and fare.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>How is the taxi fare calculated?</summary>
+                        <p>Fares depend on the distance, vehicle category, trip type and applicable charges. Please
+                            confirm the final fare before booking.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Can I cancel my booking?</summary>
+                        <p>Please contact our team as early as possible if you need to cancel or change your booking.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Can I book a taxi for a round trip?</summary>
+                        <p>Yes, contact us with your destination and travel date to enquire about round-trip packages.
+                        </p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>How can I contact Tirupur City Cabs?</summary>
+                        <p>Call or WhatsApp us at +91 90038 72272 for booking enquiries and assistance.</p>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>Can I choose my pickup and drop locations?</summary>
+                        <p>Yes, enter your preferred pickup and drop locations in our booking form.</p>
+                    </details>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section class="contact-section" id="contact">
+
+            <div class="container">
+
+                <div class="booking-heading">
+                    <p>WE ARE HERE FOR YOU</p>
+                    <h2>Contact <span>Us</span></h2>
+                    <p>Need a ride? We are just one call away.</p>
+                </div>
+
+                <div class="contact-grid">
+
+                    <div class="contact-card">
+
+                        <div class="contact-icon">📍</div>
+
+                        <h3>Our Location</h3>
+
+                        <p>Tirupur, Tamil Nadu, India</p>
+
+                    </div>
+
+                    <div class="contact-card">
+
+                        <div class="contact-icon">📞</div>
+
+                        <h3>Call Us</h3>
+
+                        <p>
+                            Available 24/7 for your travel needs.
+                        </p>
+
+                        <a href="tel:+919003872272">
+                            Call Now →
+                        </a>
+
+                    </div>
+
+                    <div class="contact-card">
+
+                        <div class="contact-icon">💬</div>
+
+                        <h3>WhatsApp</h3>
+
+                        <p>
+                            Contact us for your taxi booking.
+                        </p>
+
+                        <a href="https://wa.me/919003872272" target="_blank" rel="noopener">
+                            Chat Now →
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="contact-bottom">
+
+                    <h3>Ready for your next journey?</h3>
+
+                    <p>
+                        Book your comfortable ride with Tirupur City Cabs.
+                    </p>
+
+                    <a href="#booking" class="contact-book-btn">
+                        Book Your Taxi →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        ↑
+    </button>
+
+    <!-- LEAFLET MAP JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- FLATPICKR JS -->
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- CUSTOM JS -->
+    <script src="script.js"></script>
+
+    <!-- BOOKING SUCCESS POPUP -->
+    <div class="success-overlay" id="successPopup">
+
+        <div class="success-card">
+
+            <div class="success-icon">✓</div>
+
+            <h2>Booking Details Received!</h2>
+
+            <p>உங்கள் பயண விவரங்கள் பெறப்பட்டன.</p>
+
+            <p>Our team will contact you soon.</p>
+
+            <p>
+                உங்கள் பயணத்திற்கு நன்றி!
+                எங்கள் குழுவினர் விரைவில் உங்களைத் தொடர்பு கொள்வார்கள்.
+            </p>
+
+            <button onclick="closeSuccessPopup()">
+                Continue
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER SECTION -->
+    <footer class="footer">
+
+        <div class="footer-container">
+
+            <div class="footer-about">
+
+                <h2>TIRUPUR <span>CITY CABS</span></h2>
+
+                <p>Your Journey, Our Responsibility.</p>
+
+                <p>
+                    உங்கள் பாதுகாப்பான பயணத்திற்கு எப்போதும் எங்களுடன்!
+                </p>
+
+                <div class="footer-badge">
+                    24/7 CAB SERVICE
+                </div>
+
+            </div>
+
+            <div class="footer-links">
+
+                <h3>Quick Links</h3>
+
+                <a href="#home">Home</a>
+                <a href="#booking">Book a Cab</a>
+                <a href="#services">Our Services</a>
+                <a href="#contact">Contact Us</a>
+
+            </div>
+
+            <div class="footer-contact">
+
+                <h3>Contact Us</h3>
+
+                <p>📍 Tirupur, Tamil Nadu</p>
+
+                <p>
+                    📞 Contact:
+                    <a href="tel:+919003872272">
+                        +91 90038 72272
+                    </a>
+                </p>
+
+                <p>
+                    💬 WhatsApp:
+                    <a href="https://wa.me/919003872272" target="_blank" rel="noopener">
+                        Chat with Mugesh
+                    </a>
+                </p>
+
+                <p>🕒 Available 24/7</p>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 Tirupur City Cabs. All Rights Reserved.
+            </p>
+
+            <p>
+                Designed & Developed by DEZROX ❤️
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- LOCATION PICKER MODAL -->
+    <div id="locationPickerModal" class="location-picker-modal">
+
+        <div class="location-picker-box">
+
+            <div class="location-picker-header">
+                <h3 id="locationPickerTitle">Select Location</h3>
+
+                <button type="button" id="closeLocationPicker">
+                    &times;
+                </button>
+            </div>
+
+            <div id="locationPickerMap"></div>
+
+            <p id="selectedMapAddress">
+                Move the map to select your location
+            </p>
+
+            <button type="button" id="confirmMapLocation">
+                Confirm Location
+            </button>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
