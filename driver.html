@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Driver Dashboard | Tirupur City Cabs</title>
+
+    <link rel="stylesheet" href="driver.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <!-- LOGIN SECTION -->
+    <section id="loginSection" class="login-section">
+
+        <div class="login-card">
+
+            <h1>Tirupur City Cabs</h1>
+            <p>Driver Portal</p>
+
+            <form id="loginForm">
+
+                <label>Email Address</label>
+                <input type="email" id="driverEmail" placeholder="Enter email address" required>
+
+                <label>Password</label>
+                <input type="password" id="driverPassword" placeholder="Enter password" required>
+
+                <button type="submit" id="loginBtn">
+                    Login
+                </button>
+
+                <p id="loginMessage"></p>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- DASHBOARD SECTION -->
+    <section id="dashboardSection" class="dashboard-section" hidden>
+
+        <header class="dashboard-header">
+
+            <div>
+                <h2>Tirupur City Cabs</h2>
+                <p>Driver Dashboard</p>
+            </div>
+
+            <button id="logoutBtn" class="logout-btn">
+                Logout
+            </button>
+
+        </header>
+
+
+        <main class="dashboard-container">
+
+            <div class="welcome-section">
+                <h2>Welcome, Driver!</h2>
+                <p>Manage your customer bookings here.</p>
+            </div>
+
+
+            <div class="booking-stats">
+
+                <div class="stat-card">
+                    <h3 id="pendingCount">0</h3>
+                    <p>Pending</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="acceptedCount">0</h3>
+                    <p>Accepted</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3 id="completedCount">0</h3>
+                    <p>Completed</p>
+                </div>
+
+            </div>
+
+
+            <div class="booking-heading">
+                <h2>Customer Bookings</h2>
+
+                <button id="refreshBtn">
+                    Refresh
+                </button>
+            </div>
+
+
+            <div id="bookingList" class="booking-list">
+
+                <p class="loading-message">
+                    Loading bookings...
+                </p>
+
+            </div>
+
+        </main>
+
+    </section>
+
+
+    <script src="driver.js"></script>
+
+</body>
+
+</html>
