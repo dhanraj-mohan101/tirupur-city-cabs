@@ -1039,6 +1039,17 @@ if (bookingForm) {
             if (error) {
                 throw error;
             }
+            
+            // GA4 BOOKING SUCCESS EVENT
+            window.dataLayer = window.dataLayer || [];
+
+            window.dataLayer.push({
+                event: "booking_success",
+                trip_type: bookingData.trip_type,
+                car_category: bookingData.car_category,
+                estimated_fare: bookingData.estimated_fare,
+                distance_km: bookingData.distance_km
+            });
 
             console.log("Booking saved successfully!");
 
