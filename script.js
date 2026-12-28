@@ -104,6 +104,7 @@ function setupLocationSearch(inputId, suggestionsId) {
     input.addEventListener("input", () => {
 
         clearTimeout(timer);
+        if (controller) controller.abort();
 
         input.dataset.lat = "";
         input.dataset.lon = "";
@@ -335,6 +336,11 @@ async function setCurrentPickupLocation(showAlert = true) {
 
         const position = await getAccurateCurrentPosition();
 
+        // Stop GPS from overwriting a manually edited pickup.
+        if (pickupInput.value !== "📍 Current location...") {
+            return false;
+        }
+
         const lat = position.coords.latitude;
         const lon = position.coords.longitude;
 
@@ -359,9 +365,11 @@ async function setCurrentPickupLocation(showAlert = true) {
 
         console.error("Pickup GPS error:", error);
 
-        pickupInput.value = "";
-        pickupInput.dataset.lat = "";
-        pickupInput.dataset.lon = "";
+        if (pickupInput.value === "📍 Current location...") {
+            pickupInput.value = "";
+            pickupInput.dataset.lat = "";
+            pickupInput.dataset.lon = "";
+        }
 
         if (showAlert) {
             alert(
@@ -382,14 +390,13 @@ async function setCurrentPickupLocation(showAlert = true) {
 }
 
 // Automatically detect pickup GPS.
-setCurrentPickupLocation(true);
+// setCurrentPickupLocation(true);
 
 
 // Allow customer to retry GPS detection.
 currentLocationButton?.addEventListener("click", () => {
     setCurrentPickupLocation(true);
 });
-
 
 // Initialize location search.
 setupLocationSearch("pickup", "pickupSuggestions");
@@ -468,10 +475,20 @@ async function updateRouteMap() {
     if (typeof L === "undefined") {
         console.error("Leaflet library not loaded.");
         distanceText.textContent = "Map unavailable";
+        currentDistance = 0;
+
+        document.getElementById("farePreview")
+            ?.classList.remove("show");
         return;
     }
 
     preview.classList.add("show");
+
+    // Reset previous route distance.
+    currentDistance = 0;
+
+    document.getElementById("farePreview")
+        ?.classList.remove("show");
 
     distanceText.textContent = "Calculating route...";
 
@@ -532,6 +549,8 @@ async function updateRouteMap() {
         }
 
         const data = await response.json();
+
+        if (controller !== routeRequestController) return;
 
         if (!data.routes || !data.routes.length) {
 
@@ -607,8 +626,13 @@ async function updateRouteMap() {
 
         distanceText.textContent =
             "Unable to calculate distance. Try again.";
+        currentDistance = 0;
+
+        document.getElementById("farePreview")
+            ?.classList.remove("show");
     }
 }
+
 // ========================================
 // FARE CALCULATOR
 // ========================================
@@ -847,6 +871,12 @@ if (bookingForm) {
 
         event.preventDefault();
 
+        if (bookingForm.dataset.submitting === "true") {
+            return;
+        }
+
+        // bookingForm.dataset.submitting = "true";
+
         const submitButton =
             bookingForm.querySelector('[type="submit"]');
 
@@ -983,9 +1013,18 @@ if (bookingForm) {
 
         const customerName = customerNameInput.value.trim();
         const customerPhone = customerPhoneInput.value.trim();
+        if (!/^[\p{L}\p{M}\s.'-]{2,50}$/u.test(customerName)) {
+            alert("Please enter a valid customer name.");
+            return;
+        }
 
         if (!customerName || !customerPhone) {
             alert("Please enter your name and phone number.");
+            return;
+        }
+
+        if (!/^[6-9]\d{9}$/.test(customerPhone)) {
+            alert("Please enter a valid 10-digit mobile number.");
             return;
         }
 
@@ -996,7 +1035,7 @@ if (bookingForm) {
             customer_name: customerName,
             customer_phone: customerPhone,
 
-            pickup_location: "Current Location",
+            pickup_location: pickup,
             pickup_latitude: Number(pickupInput.dataset.lat),
             pickup_longitude: Number(pickupInput.dataset.lon),
 
@@ -1021,6 +1060,8 @@ if (bookingForm) {
 
         try {
 
+            bookingForm.dataset.submitting = "true";
+
             if (!window.supabase || !supabaseClient) {
                 throw new Error("Supabase connection not found.");
             }
@@ -1029,7 +1070,7 @@ if (bookingForm) {
                 submitButton.disabled = true;
                 submitButton.textContent = "Submitting...";
             }
-            console.log("Booking saved successfully!");
+            // console.log("Booking saved successfully!");
 
             // SAVE BOOKING TO SUPABASE
             const { error } = await supabaseClient
@@ -1039,7 +1080,7 @@ if (bookingForm) {
             if (error) {
                 throw error;
             }
-            
+
             // GA4 BOOKING SUCCESS EVENT
             window.dataLayer = window.dataLayer || [];
 
@@ -1057,7 +1098,7 @@ if (bookingForm) {
             const { data: whatsappData, error: whatsappError } =
                 await supabaseClient.functions.invoke("whatsapp-notify", {
                     body: {
-                        to: "919003809085",
+                        to: "919003872272",
                         customer_name: bookingData.customer_name,
                         booking_id: "TCC-" + Date.now(),
                         travel_date: bookingData.travel_date
@@ -1114,7 +1155,6 @@ if (bookingForm) {
 
             setCurrentPickupLocation(false);
 
-
         } catch (error) {
 
             console.error("Booking submission error:", error);
@@ -1126,6 +1166,7 @@ if (bookingForm) {
         } finally {
 
             if (submitButton) {
+                bookingForm.dataset.submitting = "false";
                 submitButton.disabled = false;
                 submitButton.textContent = "Continue Booking →";
             }
@@ -1334,7 +1375,6 @@ if (heroCar) {
     }
 }
 
-
 // ========================================
 // CLOSE SUCCESS POPUP
 // ========================================
@@ -1348,7 +1388,6 @@ function closeSuccessPopup() {
     }
 
 }
-
 
 // ========================================
 // PICKUP & DROP - SELECT FROM MAP
@@ -1581,7 +1620,6 @@ document.addEventListener("click", event => {
         return;
     }
 
-
     // CONFIRM BUTTON
 
     if (event.target.closest("#confirmMapLocation")) {
@@ -1638,23 +1676,24 @@ pickerModalElement?.addEventListener("click", event => {
 
 });
 
-
 // ========================================
-// TOUR SLIDER
+// TOUR SLIDERS
 // ========================================
 
-const tourSlider = document.getElementById("tourSlider");
+document.querySelectorAll(".tour-slider").forEach(slider => {
 
-const tourNextButton =
-    document.querySelector(".tour-arrow.next");
+    const tourSlider =
+        slider.querySelector(".tour-slider-window");
 
-const tourPrevButton =
-    document.querySelector(".tour-arrow.prev");
+    const nextButton =
+        slider.querySelector(".tour-arrow.next");
 
+    const prevButton =
+        slider.querySelector(".tour-arrow.prev");
 
-if (tourSlider && tourNextButton) {
+    if (!tourSlider) return;
 
-    tourNextButton.addEventListener("click", () => {
+    nextButton?.addEventListener("click", () => {
 
         tourSlider.scrollBy({
             left: tourSlider.clientWidth,
@@ -1662,12 +1701,8 @@ if (tourSlider && tourNextButton) {
         });
 
     });
-}
 
-
-if (tourSlider && tourPrevButton) {
-
-    tourPrevButton.addEventListener("click", () => {
+    prevButton?.addEventListener("click", () => {
 
         tourSlider.scrollBy({
             left: -tourSlider.clientWidth,
@@ -1675,4 +1710,5 @@ if (tourSlider && tourPrevButton) {
         });
 
     });
-}
+
+});
