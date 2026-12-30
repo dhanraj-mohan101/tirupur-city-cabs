@@ -390,8 +390,10 @@ async function setCurrentPickupLocation(showAlert = true) {
 }
 
 // Automatically detect pickup GPS.
-// setCurrentPickupLocation(true);
 
+document.addEventListener("DOMContentLoaded", () => {
+    setCurrentPickupLocation(false);
+});
 
 // Allow customer to retry GPS detection.
 currentLocationButton?.addEventListener("click", () => {
@@ -1093,7 +1095,7 @@ if (bookingForm) {
             });
 
             console.log("Booking saved successfully!");
-            
+
             // SEND WHATSAPP NOTIFICATION
             const { data: whatsappData, error: whatsappError } =
                 await supabaseClient.functions.invoke("whatsapp-notify", {
