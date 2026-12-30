@@ -1094,25 +1094,32 @@ if (bookingForm) {
             });
 
             console.log("Booking saved successfully!");
+            // OPEN WHATSAPP WITH BOOKING DETAILS
 
-            // SEND WHATSAPP NOTIFICATION
-            const { data: whatsappData, error: whatsappError } =
-                await supabaseClient.functions.invoke("whatsapp-notify", {
-                    body: {
-                        to: "919003872272",
-                        customer_name: bookingData.customer_name,
-                        booking_id: "TCC-" + Date.now(),
-                        travel_date: bookingData.travel_date,
-                        pickup_location: bookingData.pickup_location,
-                        drop_location: bookingData.drop_location
-                    }
-                });
+            const bookingMessage = `
+🚕 *NEW BOOKING - TIRUPUR CITY CABS*
 
-            if (whatsappError) {
-                console.error("WhatsApp notification error:", whatsappError);
-            } else {
-                console.log("WhatsApp notification response:", whatsappData);
-            }
+👤 Customer Name: ${bookingData.customer_name}
+📞 Phone: ${bookingData.customer_phone}
+
+🚘 Trip Type: ${bookingData.trip_type}
+🚗 Car Category: ${bookingData.car_category}
+
+📍 Pickup: ${bookingData.pickup_location}
+📍 Drop: ${bookingData.drop_location}
+
+📅 Travel Date: ${bookingData.travel_date}
+⏰ Travel Time: ${bookingData.travel_time}
+
+📏 Distance: ${bookingData.distance_km} KM
+💰 Estimated Fare: ₹${bookingData.estimated_fare}
+
+Thank you!
+`;
+            const whatsappURL =
+                `https://wa.me/919003872272?text=${encodeURIComponent(bookingMessage)}`;
+
+            window.open(whatsappURL, "_blank");
 
             // SUCCESS POPUP
 
