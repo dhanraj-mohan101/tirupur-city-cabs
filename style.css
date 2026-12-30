@@ -2712,3 +2712,37 @@ select {
     background: #111;
     color: #f5c400;
 }
+
+/* PROMO TICKER */
+
+.promo-ticker {
+    width: 100%;
+    overflow: hidden;
+    background: #075C2B;
+    color: #ffffff;
+    padding: 12px 0;
+    white-space: nowrap;
+}
+
+.ticker-track {
+    display: flex;
+    width: max-content;
+    animation: tickerMove 25s linear infinite;
+}
+
+.ticker-track span {
+    flex-shrink: 0;
+    padding-right: 50px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+@keyframes tickerMove {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
