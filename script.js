@@ -1072,7 +1072,6 @@ if (bookingForm) {
                 submitButton.disabled = true;
                 submitButton.textContent = "Submitting...";
             }
-            // console.log("Booking saved successfully!");
 
             // SAVE BOOKING TO SUPABASE
             const { error } = await supabaseClient
