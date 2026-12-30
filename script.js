@@ -1106,7 +1106,9 @@ if (bookingForm) {
 🚗 Car Category: ${bookingData.car_category}
 
 📍 Pickup: ${bookingData.pickup_location}
-📍 Drop: ${bookingData.drop_location}
+
+🗺️ Pickup Map:
+https://www.google.com/maps?q=${bookingData.pickup_latitude},${bookingData.pickup_longitude}📍 Drop: ${bookingData.drop_location}
 
 📅 Travel Date: ${bookingData.travel_date}
 ⏰ Travel Time: ${bookingData.travel_time}
