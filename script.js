@@ -1093,7 +1093,7 @@ if (bookingForm) {
             });
 
             console.log("Booking saved successfully!");
-
+            
             // SEND WHATSAPP NOTIFICATION
             const { data: whatsappData, error: whatsappError } =
                 await supabaseClient.functions.invoke("whatsapp-notify", {
@@ -1101,7 +1101,9 @@ if (bookingForm) {
                         to: "919003872272",
                         customer_name: bookingData.customer_name,
                         booking_id: "TCC-" + Date.now(),
-                        travel_date: bookingData.travel_date
+                        travel_date: bookingData.travel_date,
+                        pickup_location: bookingData.pickup_location,
+                        drop_location: bookingData.drop_location
                     }
                 });
 
